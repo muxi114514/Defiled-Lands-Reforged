@@ -1,8 +1,10 @@
 package lykrast.defiledlands;
 
 import lykrast.defiledlands.common.DefiledLands;
+import lykrast.defiledlands.common.item.ScarliteArmorItem;
 import lykrast.defiledlands.common.util.CorruptionRecipes;
 import lykrast.defiledlands.forge.config.DefiledLandsConfig;
+import lykrast.defiledlands.forge.item.ForgeScarliteArmorItem;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.config.ModConfigEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -18,6 +20,9 @@ public class DefiledLandsMod {
         System.out.println("Defiled Lands Mod (Forge) initializing...");
 
         DefiledLandsConfig.register();
+
+        // before the items are registered: Forge's version of the armor has the custom model
+        ScarliteArmorItem.setFactory(ForgeScarliteArmorItem::new);
 
         EventBuses.registerModEventBus(MOD_ID, FMLJavaModLoadingContext.get().getModEventBus());
         DefiledLands.init();

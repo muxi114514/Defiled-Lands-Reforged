@@ -61,6 +61,10 @@ public class ModCreativeTabs {
                 ModItems.SCALE_GOLDEN_CHESTPLATE,
                 ModItems.SCALE_GOLDEN_LEGGINGS,
                 ModItems.SCALE_GOLDEN_BOOTS,
+                ModItems.SCARLITE_HELMET,
+                ModItems.SCARLITE_CHESTPLATE,
+                ModItems.SCARLITE_LEGGINGS,
+                ModItems.SCARLITE_BOOTS,
 
                 ModItems.UMBRIUM_AXE,
                 ModItems.UMBRIUM_PICKAXE,

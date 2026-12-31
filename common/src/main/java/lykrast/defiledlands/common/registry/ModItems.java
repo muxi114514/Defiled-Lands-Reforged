@@ -7,6 +7,7 @@ import lykrast.defiledlands.common.item.ItemPhytoprostasiaAmulet;
 import lykrast.defiledlands.common.item.ItemScarliteRing;
 import lykrast.defiledlands.common.item.ModArmorMaterials;
 import lykrast.defiledlands.common.item.ModTiers;
+import lykrast.defiledlands.common.item.ScarliteArmorItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
@@ -114,6 +115,15 @@ public class ModItems {
             () -> new ArmorItem(ModArmorMaterials.GOLDEN_BOOK_WYRM, ArmorItem.Type.LEGGINGS, new Item.Properties()));
     public static final RegistrySupplier<Item> SCALE_GOLDEN_BOOTS = ITEMS.register("scale_golden_boots",
             () -> new ArmorItem(ModArmorMaterials.GOLDEN_BOOK_WYRM, ArmorItem.Type.BOOTS, new Item.Properties()));
+
+    public static final RegistrySupplier<Item> SCARLITE_HELMET = ITEMS.register("scarlite_helmet",
+            () -> ScarliteArmorItem.of(ArmorItem.Type.HELMET));
+    public static final RegistrySupplier<Item> SCARLITE_CHESTPLATE = ITEMS.register("scarlite_chestplate",
+            () -> ScarliteArmorItem.of(ArmorItem.Type.CHESTPLATE));
+    public static final RegistrySupplier<Item> SCARLITE_LEGGINGS = ITEMS.register("scarlite_leggings",
+            () -> ScarliteArmorItem.of(ArmorItem.Type.LEGGINGS));
+    public static final RegistrySupplier<Item> SCARLITE_BOOTS = ITEMS.register("scarlite_boots",
+            () -> ScarliteArmorItem.of(ArmorItem.Type.BOOTS));
 
     public static final RegistrySupplier<Item> UMBRIUM_AXE = ITEMS.register("umbrium_axe",
             () -> new AxeItem(ModTiers.UMBRIUM, 6.0F, -3.1F, new Item.Properties()));

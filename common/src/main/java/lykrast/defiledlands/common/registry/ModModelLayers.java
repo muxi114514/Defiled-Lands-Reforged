@@ -12,5 +12,7 @@ public class ModModelLayers {
     public static final ModelLayerLocation SCUTTLER = new ModelLayerLocation(new ResourceLocation(DefiledLands.MOD_ID, "scuttler"), "main");
     public static final ModelLayerLocation HOST = new ModelLayerLocation(new ResourceLocation(DefiledLands.MOD_ID, "host"), "main");
     public static final ModelLayerLocation BOOK_WYRM = new ModelLayerLocation(new ResourceLocation(DefiledLands.MOD_ID, "book_wyrm"), "main");
+    public static final ModelLayerLocation SCARLITE_ARMOR_OUTER = new ModelLayerLocation(new ResourceLocation(DefiledLands.MOD_ID, "scarlite_armor"), "outer");
+    public static final ModelLayerLocation SCARLITE_ARMOR_INNER = new ModelLayerLocation(new ResourceLocation(DefiledLands.MOD_ID, "scarlite_armor"), "inner");
 
 }

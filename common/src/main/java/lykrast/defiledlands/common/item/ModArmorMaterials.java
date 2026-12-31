@@ -16,7 +16,9 @@ public enum ModArmorMaterials implements ArmorMaterial {
     BOOK_WYRM("book_wyrm_scale", 12, new int[] { 2, 5, 6, 2 }, 15, SoundEvents.ARMOR_EQUIP_LEATHER, 0.0F, 0.0F,
             () -> Ingredient.of(ModItems.BOOK_WYRM_SCALE.get())),
     GOLDEN_BOOK_WYRM("book_wyrm_scale_golden", 22, new int[] { 3, 6, 8, 3 }, 25, SoundEvents.ARMOR_EQUIP_GOLD, 1.0F,
-            0.0F, () -> Ingredient.of(ModItems.BOOK_WYRM_SCALE_GOLDEN.get()));
+            0.0F, () -> Ingredient.of(ModItems.BOOK_WYRM_SCALE_GOLDEN.get())),
+    SCARLITE("scarlite", 36, new int[] { 3, 6, 8, 3 }, 20, SoundEvents.ARMOR_EQUIP_DIAMOND, 2.0F, 0.0F,
+            () -> Ingredient.of(ModItems.SCARLITE.get()));
 
     private final String name;
     private final int durabilityMultiplier;

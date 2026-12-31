@@ -9,6 +9,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
@@ -17,6 +18,8 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = DefiledLandsMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class ForgeEventHandler {
+    // how far around a blastem the chunks have to be loaded before it may explode
+    private static final int BLASTEM_EXPLOSION_CHECK_RADIUS = 2;
 
     @SubscribeEvent
     public static void onLivingHurt(LivingHurtEvent event) {
@@ -50,12 +53,27 @@ public class ForgeEventHandler {
         int maxY = (int) Math.floor(box.maxY);
         int maxZ = (int) Math.floor(box.maxZ);
 
+        // only looks in chunks that are already loaded, so this never makes the server load one
+        int cachedChunkX = Integer.MIN_VALUE;
+        int cachedChunkZ = Integer.MIN_VALUE;
+        LevelChunk cachedChunk = null;
+
         for (int x = minX; x <= maxX; x++) {
             for (int y = minY; y <= maxY; y++) {
                 for (int z = minZ; z <= maxZ; z++) {
+                    int chunkX = x >> 4;
+                    int chunkZ = z >> 4;
+                    if (chunkX != cachedChunkX || chunkZ != cachedChunkZ) {
+                        cachedChunkX = chunkX;
+                        cachedChunkZ = chunkZ;
+                        cachedChunk = level.getChunkSource().getChunkNow(chunkX, chunkZ);
+                    }
+                    if (cachedChunk == null) continue;
+
                     BlockPos pos = new BlockPos(x, y, z);
-                    BlockState state = level.getBlockState(pos);
+                    BlockState state = cachedChunk.getBlockState(pos);
                     if (state.is(ModBlocks.BLASTEM.get())) {
+                        if (!hasLoadedExplosionArea(level, pos)) return;
                         level.setBlock(pos, state, 2);
                         boolean mobGriefing = level.getGameRules().getBoolean(
                                 net.minecraft.world.level.GameRules.RULE_MOBGRIEFING);
@@ -67,5 +85,19 @@ public class ForgeEventHandler {
                 }
             }
         }
+    }
+
+    private static boolean hasLoadedExplosionArea(ServerLevel level, BlockPos center) {
+        int minChunkX = (center.getX() - BLASTEM_EXPLOSION_CHECK_RADIUS) >> 4;
+        int maxChunkX = (center.getX() + BLASTEM_EXPLOSION_CHECK_RADIUS) >> 4;
+        int minChunkZ = (center.getZ() - BLASTEM_EXPLOSION_CHECK_RADIUS) >> 4;
+        int maxChunkZ = (center.getZ() + BLASTEM_EXPLOSION_CHECK_RADIUS) >> 4;
+
+        for (int chunkX = minChunkX; chunkX <= maxChunkX; chunkX++) {
+            for (int chunkZ = minChunkZ; chunkZ <= maxChunkZ; chunkZ++) {
+                if (level.getChunkSource().getChunkNow(chunkX, chunkZ) == null) return false;
+            }
+        }
+        return true;
     }
 }
